@@ -9,7 +9,7 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET);
 
 require('dotenv').config();
 
-// Resolve cors
+// Resolve CORS
 r.use(cors())
 
 r.get('/', (req, res) => {
@@ -834,10 +834,7 @@ r.get('/restartTasks', (req, res) => {
                     isCompleted: false
                 },
             };
-            /* Set the upsert option to insert a document if no documents match
-  the filter */
-            const options = { upsert: true };
-            response = await client.db("todo").collection("todo").updateMany({ isCompleted: true, isDaily: true }, updateDoc, options);
+            response = await client.db("todo").collection("todo").updateMany({ isCompleted: true, isDaily: true }, updateDoc);
             console.log(response)
         }
         finally {
